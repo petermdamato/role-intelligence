@@ -92,6 +92,38 @@ Before collecting data:
 
 Never assume that a connected MCP exposes all historical records. Use the available search and pagination mechanisms deliberately.
 
+### Organization context (this workspace)
+
+When discovering and collecting GitHub evidence for the primary work context associated with this project, use these defaults (resolve the authenticated login with `get_me` rather than assuming it):
+
+- **GitHub organization:** `Black-Wealth-Data-Center` — https://github.com/Black-Wealth-Data-Center/
+- **Related Atlassian site:** `blackwealthdatacenter.atlassian.net` (Jira project evidence often complements GitHub; e.g. STL / Surge to Launch)
+
+During Phase 1, scope GitHub search queries with:
+
+- `org:Black-Wealth-Data-Center` for org-wide repository and activity discovery
+- `org:Black-Wealth-Data-Center author:<github_login>` for authored pull requests and commits
+- `org:Black-Wealth-Data-Center involves:<github_login>` for issues and participation
+- `repo:Black-Wealth-Data-Center/<repository>` when a repository name is known
+
+Do not substitute alternate org slugs (for example `blackwealthdata`). If org-scoped search or repository APIs fail, capture the exact GitHub error before concluding that no org evidence exists. Common blockers include organization **conditional access policy**, **SAML SSO** authorization for the Cursor/GitHub integration, and organization rules that restrict **fine-grained personal access tokens** (for example maximum token lifetime). Report those limitations in source coverage; continue with Jira and other connected systems when GitHub is partially or fully blocked.
+
+**Local git fallback:** When GitHub MCP cannot read org repositories (for example persistent **403**, **404**, or **conditional access** errors on `list_commits`, `list_pull_requests`, or repo-scoped search), collect commit and change evidence from local clones instead of treating GitHub as empty. For this user, clones live at the **home directory** (`~`), not inside the role-intelligence workspace. Use these paths (expand `~` to an absolute path when reading the filesystem):
+
+- `~/bwdc-frontend/`
+- `~/bwdc-containers/`
+- `~/bwdc-internal-ingestion/`
+- `~/rwed-dbt/`
+
+Each maps to `Black-Wealth-Data-Center/<name>` on GitHub. For each directory that exists and is a git repository:
+
+1. Resolve the user's git identity from `get_me` when available, and corroborate with `--author` filters using known commit emails (for example addresses on `@blackwealthdata.org`) when needed.
+2. Run targeted local history queries (`git log`, `git shortlog`, `--stat` or path filters)—prefer summaries over full diffs.
+3. Record evidence with commit SHA and, when constructible, the corresponding `https://github.com/Black-Wealth-Data-Center/<repo>/commit/<sha>` permalink.
+4. Use `--all` / fetch all refs when branch history matters; note if only a shallow clone is available.
+
+If a listed directory is missing or not a git repo, say so in source coverage and continue with the others and with Jira. Do not write raw clone contents or large log dumps into tracked project files; normalize into processed activity records per the schemas.
+
 ## Phase 2: Collect evidence
 
 ### Slack scope
@@ -126,7 +158,9 @@ Look for signals including:
 
 ### GitHub scope
 
-Search for the user's relevant contributions, including authored pull requests, commits, reviews, issues, and substantive technical discussions. Capture concise metadata and change summaries. Do not ingest large diffs or entire repositories unless a specific question requires them. A commit or PR is evidence of activity, but assess its substance and the user's actual role before describing it as an accomplishment.
+Search for the user's relevant contributions within `Black-Wealth-Data-Center` (and any other orgs or repos the Phase 1 discovery pass can actually access), including authored pull requests, commits, reviews, issues, and substantive technical discussions. Prefer org- and repo-scoped search qualifiers over unscoped GitHub-wide queries. Capture concise metadata and change summaries. Do not ingest large diffs or entire repositories unless a specific question requires them. A commit or PR is evidence of activity, but assess its substance and the user's actual role before describing it as an accomplishment.
+
+When MCP access to those repositories is blocked, follow the **local git fallback** above for the four `~/…` clones before concluding that no implementation evidence exists on GitHub.
 
 ### Jira scope
 
