@@ -1,0 +1,32 @@
+organization:
+  name: "Black Wealth Data Center"
+  github_slug: "Black-Wealth-Data-Center"
+  github_url: "https://github.com/Black-Wealth-Data-Center/"
+  atlassian_site: "blackwealthdatacenter.atlassian.net"
+
+local:
+  git_root: "$HOME"
+
+identity:
+  github_username: null
+  git_emails: []
+
+slack:
+  channels:
+    - design
+    - ai-process
+    - data
+
+github:
+  repositories:
+    - name: bwdc-frontend
+      local_directory: bwdc-frontend
+
+    - name: bwdc-containers
+      local_directory: bwdc-containers
+
+    - name: bwdc-internal-ingestion
+      local_directory: bwdc-internal-ingestion
+
+    - name: rwed-dbt
+      local_directory: rwed-dbt
