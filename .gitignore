@@ -1,0 +1,22 @@
+# Personal work data
+data/raw/*
+data/processed/*
+reports/*
+
+# Preserve directory structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!reports/.gitkeep
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS
+.DS_Store

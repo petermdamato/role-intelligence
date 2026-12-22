@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/role-intelligence/schemas/activity.schema.json",
+  "title": "Professional Activity",
+  "description": "A normalized evidence record describing one meaningful professional contribution or activity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activity_id",
+    "source",
+    "contribution_types",
+    "description",
+    "confidence"
+  ],
+  "properties": {
+    "activity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": ["slack", "jira", "github", "other"]
+    },
+    "source_id": {
+      "type": ["string", "null"]
+    },
+    "source_record_type": {
+      "type": ["string", "null"],
+      "description": "For example: message, thread, issue, pull_request, commit, review."
+    },
+    "date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "author_id": {
+      "type": ["string", "null"]
+    },
+    "author_name": {
+      "type": ["string", "null"]
+    },
+    "project_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "project_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contribution_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "thought_leadership",
+          "strategic_planning",
+          "problem_identification",
+          "technical_direction",
+          "initiative_ownership",
+          "implementation",
+          "collaboration",
+          "organizational_influence"
+        ]
+      }
+    },
+    "contribution_stage": {
+      "type": ["string", "null"],
+      "enum": [
+        "identified",
+        "proposed",
+        "developed",
+        "advocated",
+        "adopted",
+        "implemented",
+        "evaluated",
+        "institutionalized",
+        null
+      ]
+    },
+    "user_role": {
+      "type": ["string", "null"],
+      "description": "Plain-language description of the user's role in this activity."
+    },
+    "other_participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "competencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "outcome": {
+      "type": ["string", "null"]
+    },
+    "impact": {
+      "type": ["string", "null"]
+    },
+    "impact_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric", "value"],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": ["string", "number"]
+          },
+          "unit": {
+            "type": ["string", "null"]
+          },
+          "verification_note": {
+            "type": ["string", "null"]
+          }
+        }
+      },
+      "default": []
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "url_or_id"],
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["slack", "jira", "github", "other"]
+          },
+          "url_or_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "excerpt": {
+            "type": ["string", "null"]
+          },
+          "evidence_role": {
+            "type": ["string", "null"],
+            "description": "What this evidence supports: authorship, decision, implementation, outcome, etc."
+          }
+        }
+      },
+      "default": []
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidence_rationale": {
+      "type": ["string", "null"]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["unreviewed", "accepted", "needs_revision", "rejected"],
+      "default": "unreviewed"
+    },
+    "review_notes": {
+      "type": ["string", "null"]
+    },
+    "created_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  }
+}
