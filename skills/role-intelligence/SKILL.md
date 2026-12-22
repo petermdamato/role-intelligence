@@ -67,12 +67,21 @@ organization:
   atlassian_site: "<ORG_ATLASSIAN_SITE>"
   domain: "<ORG_DOMAIN>"
 
-local:
-  git_root: "$HOME"
-
 identity:
   github_username: null
   git_emails: []
+
+slack:
+  channels:
+    - "<SLACK_CHANNEL>"
+
+github:
+  repositories:
+    - name: "<REPO_NAME>"
+      local_directory: "<LOCAL_REPO_DIRECTORY>"
+
+local:
+  git_root: "$HOME"
 ```
 
 ### Configuration mapping
